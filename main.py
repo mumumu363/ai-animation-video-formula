@@ -18,6 +18,9 @@ CARRY:End frame S(n)=ref S(n+1);copy BLOCK,seed,ref,VoiceID,music unchanged.Chec
 
 
 def main() -> None:
+    # The gate accepts only UTF-8 text of 1 to 1000 characters: fail loudly
+    # here, before writing anything, if the formula ever drifts over it.
+    assert 1 <= len(ENTRY) <= 1000, f"entry is {len(ENTRY)} characters"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
